@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="hc">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubuntu Legacy Group | Business Elite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        
+        :root {
+            --gold: #d4af37;
+            --dark: #080808;
+        }
+
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--dark); color: #ffffff; overflow-x: hidden; }
+        h1, h2, .legacy-font { font-family: 'Marcellus', serif; }
+
+        .gold-text { background: linear-gradient(to right, #d4af37, #f2d472); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gold-bg { background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%); }
+        
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.02); 
+            backdrop-filter: blur(15px); 
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        
+        .glass-card:hover { 
+            border-color: var(--gold); 
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-12px); 
+        }
+
+        .img-zoom { overflow: hidden; border-radius: 15px; }
+        .img-zoom img { transition: transform 0.8s ease; width: 100%; height: 100%; object-fit: cover; }
+        .img-zoom:hover img { transform: scale(1.1); }
+
+        .hidden-section { display: none; }
+        .active-section { display: block; animation: pageIn 0.8s ease-out; }
+        @keyframes pageIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-4 cursor-pointer" onclick="showSection('home')">
+                <div class="h-12 w-12 gold-bg rounded-xl flex items-center justify-center font-bold text-black text-xl shadow-lg shadow-gold/20">U</div>
+                <div>
+                    <span class="font-bold text-lg tracking-widest uppercase block leading-none">Ubuntu Legacy</span>
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-amber-500 font-bold">Group Business</span>
+                </div>
+            </div>
+            <div class="hidden md:flex gap-10 text-[11px] font-bold uppercase tracking-[0.2em]">
+                <button onclick="showSection('home')" class="hover:text-amber-500 transition-all underline-offset-8">Akèy</button>
+                <button onclick="showSection('boutik')" class="hover:text-amber-500 transition-all">Boutik</button>
+                <button onclick="showSection('ide')" class="hover:text-amber-500 transition-all">Ide Biznisman</button>
+            </div>
+            <button onclick="showSection('boutik')" class="hidden sm:block border border-amber-500/50 text-amber-500 px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-amber-500 hover:text-black transition-all">Explore</button>
+        </div>
+    </nav>
+
+    <main id="home" class="active-section">
+        <header class="relative h-screen flex items-center justify-center text-center px-6 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-30 -z-10" alt="Main Building">
+            <div class="max-w-4xl">
+                <span class="text-amber-500 font-bold uppercase tracking-[0.5em] text-[10px] mb-6 block">Eritaj • Inovasyon • Siksè</span>
+                <h1 class="text-6xl md:text-8xl font-black mb-8 leading-[1.1]">Bati yon <span class="gold-text">Eritaj</span> san Limit.</h1>
+                <p class="text-slate-300 text-lg mb-10 max-w-xl mx-auto font-light leading-relaxed">Ubuntu Legacy Group rasanble ekselans nan komès ak vizyon antreprenarya pou transfòme kominote a.</p>
+                <div class="flex flex-wrap justify-center gap-5">
+                    <button onclick="showSection('boutik')" class="gold-bg text-black px-10 py-4 rounded-full font-bold text-xs uppercase tracking-widest hover:scale-105 transition shadow-2xl shadow-gold/30">Vizite Boutik la</button>
+                    <button onclick="showSection('ide')" class="bg-white/5 border border-white/10 px-10 py-4 rounded-full font-bold text-xs uppercase tracking-widest hover:bg-white/10 transition">Li Konsèy nou yo</button>
+                </div>
+            </div>
+        </header>
+
+        <section class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="glass-card p-10 rounded-[40px] text-left group">
+                    <div class="img-zoom h-48 mb-8 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop" alt="Boutik">
+                    </div>
+                    <h3 class="font-bold text-2xl mb-4 legacy-font">Boutik Enligne</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">Yon seleksyon pwodwi prim ki onore kilti nou epi ki pote kalite nan men w.</p>
+                    <button onclick="showSection('boutik')" class="text-amber-500 font-black text-[10px] uppercase tracking-widest border-b border-amber-500/30 pb-1">Dekouvri <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+                <div class="glass-card p-10 rounded-[40px] text-left group">
+                    <div class="img-zoom h-48 mb-8 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop" alt="Ide">
+                    </div>
+                    <h3 class="font-bold text-2xl mb-4 legacy-font">Ide Biznisman</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">Pataje konesans, estrateji ak vizyon pou elve nivo antreprenarya lakay nou.</p>
+                    <button onclick="showSection('ide')" class="text-amber-500 font-black text-[10px] uppercase tracking-widest border-b border-amber-500/30 pb-1">Aprann Plis <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+                <div class="glass-card p-10 rounded-[40px] text-left group">
+                    <div class="img-zoom h-48 mb-8 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop" alt="Kominote">
+                    </div>
+                    <h3 class="font-bold text-2xl mb-4 legacy-font">Kominote Ubuntu</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">Prensip nou klè: Nou ekziste paske lòt yo ekziste. Siksè kolektif se vizyon nou.</p>
+                    <button class="text-amber-500 font-black text-[10px] uppercase tracking-widest border-b border-amber-500/30 pb-1">Kontakte nou <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section id="boutik" class="hidden-section pt-32 px-6 pb-32 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-black mb-4 legacy-font gold-text">Koleksyon Eritaj</h2>
+                <div class="h-1 w-20 gold-bg mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="glass-card rounded-[30px] overflow-hidden group">
+                    <div class="img-zoom h-72">
+                        <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?q=80&w=2070&auto=format&fit=crop" alt="Kafe">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-bold text-lg mb-1">Kafe "Ubuntu Black"</h3>
+                        <p class="text-slate-500 text-xs mb-4">Grenn kafe soti nan mòn Ayiti.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-black text-amber-500">$22.00</span>
+                            <button class="gold-bg text-black h-10 w-10 rounded-full flex items-center justify-center hover:scale-110 transition"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-[30px] overflow-hidden group">
+                    <div class="img-zoom h-72">
+                        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1974&auto=format&fit=crop" alt="Lwil">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-bold text-lg mb-1">Lwil Maskreti Bio</h3>
+                        <p class="text-slate-500 text-xs mb-4">Swen cheve ak po pwofesyonèl.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-black text-amber-500">$15.00</span>
+                            <button class="gold-bg text-black h-10 w-10 rounded-full flex items-center justify-center hover:scale-110 transition"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-[30px] overflow-hidden group">
+                    <div class="img-zoom h-72">
+                        <img src="https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?q=80&w=1974&auto=format&fit=crop" alt="Atizana">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-bold text-lg mb-1">Eskilti an Fè</h3>
+                        <p class="text-slate-500 text-xs mb-4">Atizana fè dekoupe vilaj Noailles.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-black text-amber-500">$85.00</span>
+                            <button class="gold-bg text-black h-10 w-10 rounded-full flex items-center justify-center hover:scale-110 transition"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-[30px] overflow-hidden group">
+                    <div class="img-zoom h-72">
+                        <img src="https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=2070&auto=format&fit=crop" alt="Fashion">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-bold text-lg mb-1">Mayo "Legacy"</h3>
+                        <p class="text-slate-500 text-xs mb-4">Rad koton kalite siperyè.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-black text-amber-500">$35.00</span>
+                            <button class="gold-bg text-black h-10 w-10 rounded-full flex items-center justify-center hover:scale-110 transition"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-[30px] overflow-hidden group">
+                    <div class="img-zoom h-72">
+                        <img src="https://images.unsplash.com/photo-1544200175-ca6e80a7b323?q=80&w=1943&auto=format&fit=crop" alt="Drink">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-bold text-lg mb-1">Siwo Myèl Natirèl</h3>
+                        <p class="text-slate-500 text-xs mb-4">100% Natirèl, san sik ajoute.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-black text-amber-500">$20.00</span>
+                            <button class="gold-bg text-black h-10 w-10 rounded-full flex items-center justify-center"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-[30px] overflow-hidden group">
+                    <div class="img-zoom h-72">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1999&auto=format&fit=crop" alt="Tech">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-bold text-lg mb-1">Mont "Legacy One"</h3>
+                        <p class="text-slate-500 text-xs mb-4">Pou biznisman ki respekte tan.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-black text-amber-500">$120.00</span>
+                            <button class="gold-bg text-black h-10 w-10 rounded-full flex items-center justify-center"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ide" class="hidden-section pt-32 px-6 pb-32">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-6xl font-black mb-16 text-center legacy-font gold-text">Journal Antreprenè</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <article class="group cursor-pointer">
+                    <div class="img-zoom h-80 mb-6 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop" alt="Strategy">
+                    </div>
+                    <span class="text-amber-500 text-[10px] font-black uppercase tracking-widest block mb-2">Estrateji • 18 Avril 2026</span>
+                    <h3 class="text-3xl font-bold mb-4 legacy-font group-hover:text-amber-500 transition">Kijan pou w bati yon mak ki dire.</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">Yon mak se pa sèlman yon logo, se yon pwomès ak yon valè ou bay kliyan ou yo chak jou...</p>
+                    <button class="text-white border-b-2 border-amber-500 pb-1 font-bold text-xs uppercase tracking-widest">Li Atik la</button>
+                </article>
+
+                <article class="group cursor-pointer">
+                    <div class="img-zoom h-80 mb-6 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2032&auto=format&fit=crop" alt="Finance">
+                    </div>
+                    <span class="text-amber-500 text-[10px] font-black uppercase tracking-widest block mb-2">Finans • 10 Avril 2026</span>
+                    <h3 class="text-3xl font-bold mb-4 legacy-font group-hover:text-amber-500 transition">Jere kòb biznis ou ak sajès.</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">Mete limit ant kòb pèsonèl ou ak kòb antrepriz la se premye etap vè siksè finansye...</p>
+                    <button class="text-white border-b-2 border-amber-500 pb-1 font-bold text-xs uppercase tracking-widest">Li Atik la</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 border-t border-white/5 bg-black">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12 items-center text-center md:text-left">
+            <div>
+                <span class="font-bold text-xl tracking-widest uppercase block gold-text">Ubuntu Legacy</span>
+                <p class="text-slate-500 text-xs mt-2">Bati demen, jodi a.</p>
+            </div>
+            <div class="flex justify-center gap-10 text-xl text-slate-400">
+                <i class="fa-brands fa-whatsapp hover:text-amber-500 transition cursor-pointer"></i>
+                <i class="fa-brands fa-instagram hover:text-amber-500 transition cursor-pointer"></i>
+                <i class="fa-brands fa-linkedin hover:text-amber-500 transition cursor-pointer"></i>
+            </div>
+            <div class="text-slate-600 text-[10px] uppercase font-bold tracking-widest md:text-right">
+                &copy; 2026 Ubuntu Legacy Group Business.<br>Tout dwa rezève.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = ['home', 'boutik', 'ide'];
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.remove('active-section');
+                el.classList.add('hidden-section');
+            });
+            const activeEl = document.getElementById(sectionId);
+            activeEl.classList.remove('hidden-section');
+            activeEl.classList.add('active-section');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+
